@@ -30,6 +30,17 @@ Here are some examples of cursor-based APIs:
 
 `npm install mongo-cursor-pagination --save`
 
+### Compatibility
+
+Cursors are encoded and decoded with [`bson`](https://www.npmjs.com/package/bson), and the decoded values go straight into the query your driver runs. bson values from different major versions can't be mixed (the driver throws `BSONVersionError`), so use the version of this module that matches your driver:
+
+| mongo-cursor-pagination | bson | MongoDB Node.js driver | mongoose | Node.js   |
+| ----------------------- | ---- | ---------------------- | -------- | --------- |
+| 10.x                    | 7.x  | 7.x                    | 9.x      | >=20.19.0 |
+| 9.x                     | 6.x  | 6.x                    | 8.x      | >=16.20.1 |
+
+The same applies to [mongoist](https://www.npmjs.com/package/mongoist) collections: upstream `mongoist` 4.x uses driver 6, so it works with 9.x only.
+
 ## Project language
 
 This project has been converted to TypeScript to enhance type safety and improve developer tooling. All source files are now `.ts` files.

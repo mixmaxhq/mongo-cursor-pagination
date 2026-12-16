@@ -28,7 +28,7 @@ let mongod;
 describe('mongoose plugin', () => {
   beforeAll(async () => {
     mongod = await dbUtils.start();
-    await mongoose.connect(await mongod.getUri());
+    await mongoose.connect(await mongod.getUri(), { runtimeAdapters: dbUtils.runtimeAdapters });
     await mongoose.connection.db.dropDatabase();
     const author = await Author.create({ name: 'Pawan Pandey' });
 
