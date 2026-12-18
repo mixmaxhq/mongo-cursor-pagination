@@ -1988,6 +1988,17 @@ describe('find', () => {
 
       expect(res.results.length).toEqual(4);
     });
+
+    it('falls back to the default limit when the limit is not a number', async () => {
+      const collection = t.db.collection('test_paging_limits');
+      // `parseInt` returns NaN for a non-numeric query string, and NaN slips
+      // through both the lower and the upper bound checks below.
+      const res = await paging.find(collection, {
+        limit: parseInt('not-a-number', 10),
+      });
+
+      expect(res.results.length).toEqual(2);
+    });
   });
   describe('when max limits are hit', () => {
     const originalMaxLimit = paging.config.MAX_LIMIT;

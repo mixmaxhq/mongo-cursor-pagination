@@ -27,6 +27,9 @@ export default async function sanitizeParams(
     paginatedField: '_id',
   });
 
+  // `NaN` (e.g. from `parseInt` on a non-numeric query param) passes both bound checks
+  // below, and the driver then treats the limit as absent and returns every document.
+  if (Number.isNaN(params.limit)) params.limit = config.DEFAULT_LIMIT;
   if (params.limit < 1) params.limit = 1;
   if (params.limit > config.MAX_LIMIT) params.limit = config.MAX_LIMIT;
 
